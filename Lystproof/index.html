@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lystproof — April 2026 LinkedIn Content Calendar</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --card: #16161f;
+    --border: #1e1e2e;
+    --accent: #7c6cfc;
+    --accent2: #fc6c9a;
+    --accent3: #6cfccc;
+    --text: #e8e8f0;
+    --muted: #6b6b85;
+    --carousel-tag: #7c6cfc22;
+    --static-tag: #fc6c9a22;
+    --reel-tag: #6cfccc22;
+    --carousel-col: #7c6cfc;
+    --static-col: #fc6c9a;
+    --reel-col: #6cfccc;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    padding: 0 0 80px;
+  }
+
+  /* HERO */
+  .hero {
+    padding: 64px 40px 48px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -120px; left: -80px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, #7c6cfc18 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; right: -60px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, #fc6c9a12 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 18px;
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(32px, 5vw, 60px);
+    font-weight: 800;
+    line-height: 1.05;
+    margin-bottom: 16px;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero p {
+    color: var(--muted);
+    font-size: 15px;
+    max-width: 560px;
+    line-height: 1.7;
+    margin-bottom: 32px;
+  }
+  .stats-row {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--text);
+  }
+  .stat-label { font-size: 12px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; }
+
+  /* LEGEND */
+  .legend {
+    display: flex;
+    gap: 20px;
+    padding: 20px 40px;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .legend-label { font-size: 12px; color: var(--muted); margin-right: 4px; text-transform: uppercase; letter-spacing: 1px; }
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .tag.carousel { background: var(--carousel-tag); color: var(--carousel-col); border: 1px solid #7c6cfc33; }
+  .tag.static { background: var(--static-tag); color: var(--static-col); border: 1px solid #fc6c9a33; }
+  .tag.reel { background: var(--reel-tag); color: var(--reel-col); border: 1px solid #6cfccc33; }
+  .tag .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+  /* WEEKS */
+  .weeks-container { padding: 40px; }
+  .week-block { margin-bottom: 64px; }
+  .week-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .week-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+  }
+  .week-date { font-size: 13px; color: var(--muted); }
+  .posts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(520px, 1fr));
+    gap: 20px;
+  }
+
+  /* CARD */
+  .post-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+    cursor: pointer;
+  }
+  .post-card:hover { transform: translateY(-2px); }
+  .post-card.carousel-card:hover { border-color: #7c6cfc55; }
+  .post-card.static-card:hover { border-color: #fc6c9a55; }
+  .post-card.reel-card:hover { border-color: #6cfccc55; }
+
+  .card-header {
+    padding: 20px 24px 16px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .card-day {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.3;
+    flex: 1;
+  }
+  .card-body { padding: 0 24px 24px; }
+
+  /* ACCORDION */
+  .accordion-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--muted);
+    padding: 10px 0;
+    cursor: pointer;
+    border-top: 1px solid var(--border);
+    margin-top: 8px;
+    user-select: none;
+    transition: color 0.2s;
+  }
+  .accordion-toggle:hover { color: var(--text); }
+  .accordion-toggle .arrow {
+    font-size: 10px;
+    transition: transform 0.25s;
+  }
+  .accordion-toggle.open .arrow { transform: rotate(180deg); }
+  .accordion-content {
+    display: none;
+    padding-top: 16px;
+  }
+  .accordion-content.open { display: block; }
+
+  /* SECTIONS */
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+  .hook-box {
+    background: var(--surface);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 12px 14px;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 16px;
+    font-style: italic;
+    color: var(--text);
+  }
+  .carousel-card .hook-box { border-color: var(--carousel-col); }
+  .static-card .hook-box { border-color: var(--static-col); }
+  .reel-card .hook-box { border-color: var(--reel-col); }
+
+  .slides-container { margin-bottom: 16px; }
+  .slide {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 10px;
+    align-items: flex-start;
+  }
+  .slide-num {
+    min-width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--carousel-tag);
+    color: var(--carousel-col);
+    font-size: 11px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border: 1px solid #7c6cfc33;
+  }
+  .slide-text {
+    font-size: 13.5px;
+    line-height: 1.6;
+    padding-top: 3px;
+    color: var(--text);
+  }
+  .slide-label {
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 2px;
+  }
+
+  .script-block { margin-bottom: 16px; }
+  .script-row {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 8px;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .script-key {
+    min-width: 100px;
+    color: var(--reel-col);
+    font-weight: 600;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding-top: 2px;
+  }
+  .script-val { color: var(--text); flex: 1; }
+
+  .caption-box {
+    background: var(--surface);
+    border-radius: 10px;
+    padding: 14px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--muted);
+    white-space: pre-wrap;
+  }
+  .caption-box b { color: var(--text); }
+
+  .post-text {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--text);
+    margin-bottom: 16px;
+    white-space: pre-wrap;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 40px;
+    color: var(--muted);
+    font-size: 12px;
+    border-top: 1px solid var(--border);
+  }
+
+  @media (max-width: 640px) {
+    .hero, .weeks-container, .legend { padding: 32px 20px; }
+    .posts-grid { grid-template-columns: 1fr; }
+    .stats-row { gap: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-label">📅 Content Strategy · April 2026</div>
+  <h1>Lystproof <span>LinkedIn</span><br>Content Calendar</h1>
+  <p>One month of scroll-stopping, HR-nerve-hitting, engagement-driving content. Every post is a real pain, told like a real human.</p>
+  <div class="stats-row">
+    <div class="stat"><span class="stat-num">16</span><span class="stat-label">Total Posts</span></div>
+    <div class="stat"><span class="stat-num">8</span><span class="stat-label">Carousels</span></div>
+    <div class="stat"><span class="stat-num">4</span><span class="stat-label">Static Posts</span></div>
+    <div class="stat"><span class="stat-num">4</span><span class="stat-label">Reels</span></div>
+  </div>
+</div>
+
+<div class="legend">
+  <span class="legend-label">Format key:</span>
+  <span class="tag carousel"><span class="dot"></span>Carousel</span>
+  <span class="tag static"><span class="dot"></span>Static Post</span>
+  <span class="tag reel"><span class="dot"></span>Reel</span>
+</div>
+
+<div class="weeks-container">
+
+<!-- ====== WEEK 1 ====== -->
+<div class="week-block">
+  <div class="week-header">
+    <span class="week-title">Week 1</span>
+    <span class="week-date">April 1–6, 2026</span>
+  </div>
+  <div class="posts-grid">
+
+    <!-- W1 C1 -->
+    <div class="post-card carousel-card">
+      <div class="card-header">
+        <div><div class="card-day">Tuesday, Apr 1</div><div class="card-title">"The Candidate Who Had Everything — Except Proof"</div></div>
+        <span class="tag carousel"><span class="dot"></span>Carousel</span>
+      </div>
+      <div class="card-body">
+        <div class="accordion-toggle" onclick="toggle(this)"><span class="arrow">▼</span> View Full Content</div>
+        <div class="accordion-content">
+          <div class="section-label">Hook (Slide 1)</div>
+          <div class="hook-box">"We almost lost our best hire because he couldn't find a PDF."</div>
+          <div class="section-label" style="margin-top:16px;">Slides</div>
+          <div class="slides-container">
+            <div class="slide"><div class="slide-num">1</div><div class="slide-text"><div class="slide-label">Hook</div>We almost lost our best hire because he couldn't find a PDF.</div></div>
+            <div class="slide"><div class="slide-num">2</div><div class="slide-text"><div class="slide-label">Problem</div>10 years of experience. 3 degrees. 2 certifications.<br>But his college couldn't re-issue his marksheet for 3 weeks.</div></div>
+            <div class="slide"><div class="slide-num">3</div><div class="slide-text"><div class="slide-label">Pain</div>The offer was real. The role was urgent.<br>The delay cost him — and us — everything.</div></div>
+            <div class="slide"><div class="slide-num">4</div><div class="slide-text"><div class="slide-label">Insight</div>Documents don't go missing.<br>The system for storing them does.</div></div>
+            <div class="slide"><div class="slide-num">5</div><div class="slide-text"><div class="slide-label">Solution</div>Lystproof lets candidates store all their documents once.<br>Share in one click. Verified. Always ready.</div></div>
+          </div>
+          <div class="section-label">Caption</div>
+          <div class="caption-box">Your best candidate shouldn't lose an offer because of a missing PDF.
+
+The hiring problem isn't always the resume.
+Sometimes it's the paperwork that comes after.
+
+This is why document readiness matters.
+
+👉 Save this if you've ever had a delayed hire because of verification chaos.
+
+<b>#Hiring #HRtech #DocumentVerification #Lystproof #TalentAcquisition</b></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- W1 C2 -->
+    <div class="post-card carousel-card">
+      <div class="card-header">
+        <div><div class="card-day">Thursday, Apr 3</div><div class="card-title">"5 Signs Your Hiring Process Is Stuck in 2009"</div></div>
+        <span class="tag carousel"><span class="dot"></span>Carousel</span>
+      </div>
+      <div class="card-body">
+        <div class="accordion-toggle" onclick="toggle(this)"><span class="arrow">▼</span> View Full Content</div>
+        <div class="accordion-content">
+          <div class="section-label">Hook (Slide 1)</div>
+          <div class="hook-box">"You're using WhatsApp to collect degree certificates. I said what I said."</div>
+          <div class="section-label" style="margin-top:16px;">Slides</div>
+          <div class="slides-container">
+            <div class="slide"><div class="slide-num">1</div><div class="slide-text"><div class="slide-label">Hook</div>You're using WhatsApp to collect degree certificates. I said what I said.</div></div>
+            <div class="slide"><div class="slide-num">2</div><div class="slide-text"><div class="slide-label">Sign #1</div>Your HR team is chasing documents via email threads that go back 3 weeks.</div></div>
+            <div class="slide"><div class="slide-num">3</div><div class="slide-text"><div class="slide-label">Sign #2</div>You've hired someone who wasn't what they claimed. And found out too late.</div></div>
+            <div class="slide"><div class="slide-num">4</div><div class="slide-text"><div class="slide-label">Sign #3</div>Onboarding takes 2 weeks just for paperwork. Not training. Not culture. Paperwork.</div></div>
+            <div class="slide"><div class="slide-num">5</div><div class="slide-text"><div class="slide-label">Sign #4</div>You have no idea if the documents you received are real or edited.</div></div>
+            <div class="slide"><div class="slide-num">6</div><div class="slide-text"><div class="slide-label">Shift</div>Lystproof fixes all 5. Verified docs. Instant sharing. Zero fraud risk.<br>Hiring the way 2026 should look.</div></div>
+          </div>
+          <div class="section-label">Caption</div>
+          <div class="caption-box">If any of these hit home — you're not alone.
+Most hiring teams are running a 2026 workflow on 2009 infrastructure.
+
+The fix exists. It's simpler than you think.
+
+💾 Save this and share with your hiring manager.
+
+<b>#HRManagers #HiringProcess #ModernHR #Lystproof #BackgroundVerification</b></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- W1 Static -->
+    <div class="post-card static-card">
+      <div class="card-header">
+        <div><div class="card-day">Friday, Apr 4</div><div class="card-title">"The Real Cost of One Bad Hire"</div></div>
+        <span class="tag static"><span class="dot"></span>Static Post</span>
+      </div>
+      <div class="card-body">
+        <div class="accordion-toggle" onclick="toggle(this)"><span class="arrow">▼</span> View Full Content</div>
+        <div class="accordion-content">
+          <div class="section-label">Post Text</div>
+          <div class="post-text">One bad hire costs you 30% of their annual salary.
+
+Not just money.
+It costs you time. Team morale. Client trust.
+
+And most bad hires happen not because of bad interviews —
+but because of unverified claims.
+
+Fake degrees. Inflated titles. Fabricated experience.
+
+You hire the resume. Not the person.
+
+The solution isn't stricter interviews.
+It's verified documents — before the offer letter goes out.
+
+That's not paranoia. That's just good process.</div>
+          <div class="section-label">Caption</div>
+          <div class="caption-box">Verification isn't distrust. It's diligence.
+
+Drop a 🔍 if you've ever questioned a candidate's documents after hiring them.
+
+<b>#HiringTruths #HRLeaders #TalentStrategy #DocumentFraud #Lystproof</b></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- W1 Reel -->
+    <div class="post-card reel-card">
+      <div class="card-header">
+        <div><div class="card-day">Saturday, Apr 5</div><div class="card-title">Reel: "Expectation vs Reality — Hiring Edition"</div></div>
+        <span class="tag reel"><span class="dot"></span>Reel</span>
+      </div>
+      <div class="card-body">
+        <div class="accordion-toggle" onclick="toggle(this)"><span class="arrow">▼</span> View Full Content</div>
+        <div class="accordion-content">
+          <div class="section-label">Meme Template</div>
+          <div class="hook-box">Expectation vs. Reality (split-screen or before/after format)</div>
+          <div class="section-label" style="margin-top:16px;">Full Script (Text Overlays)</div>
+          <div class="script-block">
+            <div class="script-row"><div class="script-key">Screen 1 Label</div><div class="script-val">EXPECTATION: Hiring a new employee</div></div>
+            <div class="script-row"><div class="script-key">Text Overlay 1</div><div class="script-val">"We post the job. Great candidates apply. We verify docs in 2 days. They join. 🙌"</div></div>
+            <div class="script-row"><div class="script-key">Screen 2 Label</div><div class="script-val">REALITY:</div></div>
+            <div class="script-row"><div class="script-key">Text Overlay 2</div><div class="script-val">"Day 1: Send email asking for documents."</div></div>
+            <div class="script-row"><div class="script-key">Text Overlay 3</div><div class="script-val">"Day 4: They send a blurry WhatsApp photo of a certificate."</div></div>
+            <div class="script-row"><div class="script-key">Text Overlay 4</div><div class="script-val">"Day 7: We can't verify it. The university isn't responding."</div></div>
+            <div class="script-row"><div class="script-key">Text Overlay 5</div><div class="script-val">"Day 12: Candidate joins anyway. We'll figure it out later."</div></div>
+            <div class="script-row"><div class="script-key">Text Overlay 6</div><div class="script-val">"Day 30: We find out the degree was fake. 😶"</div></div>
+            <div class="script-row"><div class="script-key">End Card</div><div class="script-val">There's a better way. Lystproof — Verified hiring, from day one. 🔐</div></div>
+          </div>
+          <div class="section-label">Caption</div>
+          <div class="caption-box">Every HR manager has lived this.
+The scary part? Most companies still operate on "we'll figure it out later."
+
+💬 Tell us — what's the longest you've waited for a candidate's verified documents?
+
+<b>#HRLife #HiringReality #DocumentVerification #Lystproof #HRMemes</b></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ====== WEEK 2 ====== -->
+<div class="week-block">
+  <div class="week-header">
+    <span class="week-title">Week 2</span>
+    <span class="week-date">April 7–13, 2026</span>
+  </div>
+  <div class="posts-grid">
+
+    <!-- W2 C1 -->
+    <div class="post-card carousel-card">
+      <div class="card-header">
+        <div><div class="card-day">Tuesday, Apr 7</div><div class="card-title">"Nobody Talks About the 3 Hours HR Loses Every New Hire"</div></div>
+        <span class="tag carousel"><span class="dot"></span>Carousel</span>
+      </div>
+      <div class="card-body">
+        <div class="accordion-toggle" onclick="toggle(this)"><span class="arrow">▼</span> View Full Content</div>
+        <div class="accordion-content">
+          <div class="section-label">Hook (Slide 1)</div>
+          <div class="hook-box">"Nobody talks about the 3 hours HR loses every single time a new hire joins."</div>
+          <div class="section-label" style="margin-top:16px;">Slides</div>
+          <div class="slides-container">
+            <div class="slide"><div class="slide-num">1</div><div class="slide-text"><div class="slide-label">Hook</div>Nobody talks about the 3 hours HR loses every single time a new hire joins.</div></div>
+            <div class="slide"><div class="slide-num">2</div><div class="slide-text"><div class="slide-label">Truth</div>Chasing documents. Calling references. Waiting on third-party verification agencies.<br>For. Every. Single. Hire.</div></div>
+            <div class="slide"><div class="slide-num">3</div><div class="slide-text"><div class="slide-label">Math</div>50 hires a year × 3 hours = 150 hours.<br>That's almost 4 full work weeks — wasted on paperwork.</div></div>
+            <div class="slide"><div class="slide-num">4</div><div class="slide-text"><div class="slide-label">The Irony</div>You're using AI for sourcing, automation for payroll...<br>But still using email for document collection. 💀</div></div>
+            <div class="slide"><div class="slide-num">5</div><div class="slide-text"><div class="slide-label">Shift</div>With Lystproof, candidates arrive with pre-verified documents.<br>Your 3 hours become 3 minutes.</div></div>
+          </div>
+          <div class="section-label">Caption</div>
+          <div class="caption-box">Time is the one thing HR never gets back.
+
+If your team is spending it chasing marksheets — something's broken.
+
+📌 Save this. Share it with your ops head.
+
+<b>#HROperations #HiringEfficiency #Lystproof #PeopleOps #HRtech</b></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- W2 C2 -->
+    <div class="post-card carousel-card">
+      <div class="card-header">
+        <div><div class="card-day">Thursday, Apr 9</div><div class="card-title">"What a Candidate Actually Goes Through During Verification"</div></div>
+        <span class="tag carousel"><span class="dot"></span>Carousel</span>
+      </div>
+      <div class="card-body">
+        <div class="accordion-toggle" onclick="toggle(this)"><span class="arrow">▼</span> View Full Content</div>
+        <div class="accordion-content">
+          <div class="section-label">Hook (Slide 1)</div>
+          <div class="hook-box">"They got the offer. But the stress didn't stop. It got worse."</div>
+          <div class="section-label" style="margin-top:16px;">Slides</div>
+          <div class="slides-container">
+            <div class="slide"><div class="slide-num">1</div><div class="slide-text"><div class="slide-label">Hook</div>They got the offer. But the stress didn't stop. It got worse.</div></div>
+            <div class="slide"><div class="slide-num">2</div><div class="slide-text"><div class="slide-label">Reality</div>Day 1 after offer letter:<br>HR asks for 12 documents via a chain of emails.</div></div>
+            <div class="slide"><div class="slide-num">3</div><div class="slide-text"><div class="slide-label">Chaos</div>The candidate scrambles. Old college. Previous employer. Notary office.<br>Half the documents are stuck in their hometown.</div></div>
+            <div class="slide"><div class="slide-num">4</div><div class="slide-text"><div class="slide-label">Anxiety</div>"What if the company thinks I'm hiding something?"<br>"What if the offer gets pulled?"</div></div>
+            <div class="slide"><div class="slide-num">5</div><div class="slide-text"><div class="slide-label">The Fix</div>Lystproof lets candidates store and share verified documents instantly.<br>No stress. No scramble. No delays.</div></div>
+          </div>
+          <div class="section-label">Caption</div>
+          <div class="caption-box">The best candidate experience doesn't end at the offer letter.
+
+If your onboarding process is stressful — your retention numbers will show it.
+
+Candidates remember how you made them feel at the start.
+
+❤️ Share if you believe candidate experience matters.
+
+<b>#CandidateExperience #Onboarding #HRLeadership #Lystproof #FutureOfWork</b></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- W2 Static -->
+    <div class="post-card static-card">
+      <div class="card-header">
+        <div><div class="card-day">Friday, Apr 10</div><div class="card-title">"Verification Is Not an Insult"</div></div>
+        <span class="tag static"><span class="dot"></span>Static Post</span>
+      </div>
+      <div class="card-body">
+        <div class="accordion-toggle" onclick="toggle(this)"><span class="arrow">▼</span> View Full Content</div>
+        <div class="accordion-content">
+          <div class="section-label">Post Text</div>
+          <div class="post-text">Hot take:
+
+Asking a candidate to verify their documents is NOT rude.
+
+Not verifying them and paying the price later — that's the real mistake.
+
+90% of resume fraud is never caught during interviews.
+It's caught on the job. When it's too late.
+
+Companies that normalize document verification upfront build better teams.
+Candidates who are genuine? They'll appreciate the structure.
+Candidates who aren't? They'll self-select out.
+
+That's not hiring pressure.
+That's a filter that works.</div>
+          <div class="section-label">Caption</div>
+          <div class="caption-box">Agree or disagree? Drop your take below. 👇
+
+<b>#HiringOpinion #HRLeaders #DocumentFraud #BackgroundCheck #Lystproof</b></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- W2 Reel -->
+    <div class="post-card reel-card">
+      <div class="card-header">
+        <div><div class="card-day">Saturday, Apr 11</div><div class="card-title">Reel: "POV: You're the HR Manager"</div></div>
+        <span class="tag reel"><span class="dot"></span>Reel</span>
+      </div>
+      <div class="card-body">
+        <div class="accordion-toggle" onclick="toggle(this)"><span class="arrow">▼</span> View Full Content</div>
+        <div class="accordion-content">
+          <div class="section-label">Meme Template</div>
+          <div class="hook-box">POV-style text-only reel / "Types of people" format using fast text cuts</div>
+          <div class="section-label" style="margin-top:16px;">Full Script (Text Overlays — fast cuts, 2–3 sec each)</div>
+          <div class="script-block">
+            <div class="script-row"><div class="script-key">Overlay 1</div><div class="script-val">POV: You're an HR manager on a Monday morning.</div></div>
+            <div class="script-row"><div class="script-key">Overlay 2</div><div class="script-val">📩 Email from candidate: "I can't find my 2018 experience letter."</div></div>
+            <div class="script-row"><div class="script-key">Overlay 3</div><div class="script-val">📩 Email from another candidate: "My university is closed for summer. Can we skip verification?"</div></div>
+            <div class="script-row"><div class="script-key">Overlay 4</div><div class="script-val">📞 Call from your manager: "Why is onboarding taking so long?!"</div></div>
+            <div class="script-row"><div class="script-key">Overlay 5</div><div class="script-val">🤯 Your screen: 14 open tabs. 6 pending verification emails. 1 cold chai.</div></div>
+            <div class="script-row"><div class="script-key">Overlay 6</div><div class="script-val">This is not a hiring problem. This is a document infrastructure problem.</div></div>
+            <div class="script-row"><div class="script-key">End Card</div><div class="script-val">Lystproof — so your Monday starts with clarity, not chaos. 🔐</div></div>
+          </div>
+          <div class="section-label">Caption</div>
+          <div class="caption-box">Every HR manager just felt this in their bones.
+
+The Monday chaos is real. The burnout is real.
+The solution is also real now.
+
+🏷️ Tag an HR friend who needs to see this.
+
+<b>#HRHumor #HRLife #HiringChaos #Lystproof #HRMemes</b></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ====== WEEK 3 ====== -->
+<div class="week-block">
+  <div class="week-header">
+    <span class="week-title">Week 3</span>
+    <span class="week-date">April 14–20, 2026</span>
+  </div>
+  <div class="posts-grid">
+
+    <!-- W3 C1 -->
+    <div class="post-card carousel-card">
+      <div class="card-header">
+        <div><div class="card-day">Tuesday, Apr 14</div><div class="card-title">"The Document Fraud Playbook Nobody Talks About"</div></div>
+        <span class="tag carousel"><span class="dot"></span>Carousel</span>
+      </div>
+      <div class="card-body">
+        <div class="accordion-toggle" onclick="toggle(this)"><span class="arrow">▼</span> View Full Content</div>
+        <div class="accordion-content">
+          <div class="section-label">Hook (Slide 1)</div>
+          <div class="hook-box">"Someone on your team may have a fake degree. And you'd never know."</div>
+          <div class="section-label" style="margin-top:16px;">Slides</div>
+          <div class="slides-container">
+            <div class="slide"><div class="slide-num">1</div><div class="slide-text"><div class="slide-label">Hook</div>Someone on your team may have a fake degree. And you'd never know.</div></div>
+            <div class="slide"><div class="slide-num">2</div><div class="slide-text"><div class="slide-label">Fact</div>India sees over 40 lakh fake certificates in circulation every year.<br>(Government data. Not a made-up number.)</div></div>
+            <div class="slide"><div class="slide-num">3</div><div class="slide-text"><div class="slide-label">How it happens</div>Candidates edit PDFs. Photoshop marks. Buy fake certificates online.<br>And your manual check? Doesn't catch it.</div></div>
+            <div class="slide"><div class="slide-num">4</div><div class="slide-text"><div class="slide-label">The Risk</div>If you're in finance, healthcare, or law — one fake credential is a legal liability.<br>For everyone else, it's just a betrayal of trust.</div></div>
+            <div class="slide"><div class="slide-num">5</div><div class="slide-text"><div class="slide-label">The Answer</div>Lystproof uses tamper-proof verification. Documents are issued and locked by institutions.<br>No editing. No faking. No exceptions.</div></div>
+          </div>
+          <div class="section-label">Caption</div>
+          <div class="caption-box">This isn't fearmongering.
+It's a reality most companies ignore until it costs them.
+
+Document fraud is preventable.
+But only if your verification system is built for it.
+
+🔒 Save this. Your legal team will thank you.
+
+<b>#DocumentFraud #BackgroundVerification #HRRisk #Lystproof #ComplianceHR</b></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- W3 C2 -->
+    <div class="post-card carousel-card">
+      <div class="card-header">
+        <div><div class="card-day">Thursday, Apr 17</div><div class="card-title">"How Smart Companies Are Now Making Money From Verification"</div></div>
+        <span class="tag carousel"><span class="dot"></span>Carousel</span>
+      </div>
+      <div class="card-body">
+        <div class="accordion-toggle" onclick="toggle(this)"><span class="arrow">▼</span> View Full Content</div>
+        <div class="accordion-content">
+          <div class="section-label">Hook (Slide 1)</div>
+          <div class="hook-box">"Wait — you can charge for document verification and create a revenue stream?"</div>
+          <div class="section-label" style="margin-top:16px;">Slides</div>
+          <div class="slides-container">
+            <div class="slide"><div class="slide-num">1</div><div class="slide-text"><div class="slide-label">Hook</div>Wait — you can charge for document verification and create a revenue stream?</div></div>
+            <div class="slide"><div class="slide-num">2</div><div class="slide-text"><div class="slide-label">Old Model</div>Background check companies charge ₹2,000–₹8,000 per candidate.<br>You pay them. They take weeks. You get a PDF report.</div></div>
+            <div class="slide"><div class="slide-num">3</div><div class="slide-text"><div class="slide-label">New Model</div>Organizations using Lystproof can flip this.<br>Issue verified credentials to candidates. Charge requestors to access them.</div></div>
+            <div class="slide"><div class="slide-num">4</div><div class="slide-text"><div class="slide-label">Real Example</div>Universities, training institutes, hospitals, and even staffing firms —<br>can now monetize the verified credentials they issue.</div></div>
+            <div class="slide"><div class="slide-num">5</div><div class="slide-text"><div class="slide-label">The Shift</div>Verification isn't just a cost centre anymore.<br>With Razorpay integration, Lystproof makes it a revenue opportunity.</div></div>
+          </div>
+          <div class="section-label">Caption</div>
+          <div class="caption-box">If you run a college, institute, or staffing agency — this is a business model you haven't considered yet.
+
+Verification as a service.
+Monetized. Automated. Trusted.
+
+💡 Drop a comment if this blew your mind even a little.
+
+<b>#EdTech #HRInnovation #DocumentMonetization #Lystproof #FutureOfVerification</b></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- W3 Static -->
+    <div class="post-card static-card">
+      <div class="card-header">
+        <div><div class="card-day">Friday, Apr 18</div><div class="card-title">"Hiring for Gig & Field Roles Is Broken in a Different Way"</div></div>
+        <span class="tag static"><span class="dot"></span>Static Post</span>
+      </div>
+      <div class="card-body">
+        <div class="accordion-toggle" onclick="toggle(this)"><span class="arrow">▼</span> View Full Content</div>
+        <div class="accordion-content">
+          <div class="section-label">Post Text</div>
+          <div class="post-text">Hiring a field sales rep in Tier 2 India looks like this:
+
+→ Call 20 candidates.
+→ 15 show up. 10 are interested.
+→ 6 have "documents on the way."
+→ 3 join. 2 quit in a week.
+→ Start over.
+
+The bottleneck is never the interview.
+
+It's identity. It's verification. It's trust.
+
+When you're hiring at scale, across cities, without the luxury of time —
+document readiness is what separates a smooth process from a nightmare.
+
+Field workforce hiring needs a different system.
+One that travels with the worker, not with the paperwork.</div>
+          <div class="section-label">Caption</div>
+          <div class="caption-box">If you hire gig workers, delivery partners, or field staff —
+you already know this pain is real.
+
+🔁 Share this with someone building a field workforce.
+
+<b>#WorkforceHiring #GigEconomy #FieldForce #HRops #Lystproof</b></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- W3 Reel -->
+    <div class="post-card reel-card">
+      <div class="card-header">
+        <div><div class="card-day">Saturday, Apr 19</div><div class="card-title">Reel: "Overthinking HR Manager" Meme</div></div>
+        <span class="tag reel"><span class="dot"></span>Reel</span>
+      </div>
+      <div class="card-body">
+        <div class="accordion-toggle" onclick="toggle(this)"><span class="arrow">▼</span> View Full Content</div>
+        <div class="accordion-content">
+          <div class="section-label">Meme Template</div>
+          <div class="hook-box">"Overthinking man sitting on bench" meme — thought bubble format with inner monologue</div>
+          <div class="section-label" style="margin-top:16px;">Full Script (Text Overlays)</div>
+          <div class="script-block">
+            <div class="script-row"><div class="script-key">Setup Text</div><div class="script-val">HR Manager. Midnight. Before a new batch joins tomorrow.</div></div>
+            <div class="script-row"><div class="script-key">Thought 1</div><div class="script-val">"Did I verify all 14 documents for the new joiners?"</div></div>
+            <div class="script-row"><div class="script-key">Thought 2</div><div class="script-val">"Amit sent a blurry photo of his degree certificate. Is that real?"</div></div>
+            <div class="script-row"><div class="script-key">Thought 3</div><div class="script-val">"The background agency said results in 10 days. He joins in 2."</div></div>
+            <div class="script-row"><div class="script-key">Thought 4</div><div class="script-val">"What if the last company didn't even verify his role?"</div></div>
+            <div class="script-row"><div class="script-key">Thought 5</div><div class="script-val">"What if I just... trust the process? 😬"</div></div>
+            <div class="script-row"><div class="script-key">Punchline</div><div class="script-val">The "process" shouldn't make you lose sleep.</div></div>
+            <div class="script-row"><div class="script-key">End Card</div><div class="script-val">Lystproof — Verified hiring, so your team sleeps better. 🌙</div></div>
+          </div>
+          <div class="section-label">Caption</div>
+          <div class="caption-box">If you've never had this exact midnight spiral, are you even in HR?
+
+The stress is real. The solution finally is too.
+
+😂 Tag your HR team. This one's for you.
+
+<b>#HRMemes #HiringLife #HRhumor #DocumentVerification #Lystproof</b></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ====== WEEK 4 ====== -->
+<div class="week-block">
+  <div class="week-header">
+    <span class="week-title">Week 4</span>
+    <span class="week-date">April 21–30, 2026</span>
+  </div>
+  <div class="posts-grid">
+
+    <!-- W4 C1 -->
+    <div class="post-card carousel-card">
+      <div class="card-header">
+        <div><div class="card-day">Tuesday, Apr 22</div><div class="card-title">"A Candidate's 7-Year Journey — In 5 Slides"</div></div>
+        <span class="tag carousel"><span class="dot"></span>Carousel</span>
+      </div>
+      <div class="card-body">
+        <div class="accordion-toggle" onclick="toggle(this)"><span class="arrow">▼</span> View Full Content</div>
+        <div class="accordion-content">
+          <div class="section-label">Hook (Slide 1)</div>
+          <div class="hook-box">"Riya applied to 6 companies in 3 years. Lost 2 offers because of documents. She wasn't lying. The system failed her."</div>
+          <div class="section-label" style="margin-top:16px;">Slides</div>
+          <div class="slides-container">
+            <div class="slide"><div class="slide-num">1</div><div class="slide-text"><div class="slide-label">Hook</div>Riya applied to 6 companies in 3 years. Lost 2 offers because of documents. She wasn't lying. The system failed her.</div></div>
+            <div class="slide"><div class="slide-num">2</div><div class="slide-text"><div class="slide-label">Year 1</div>Graduated. Stored documents in a folder. Folder corrupted.<br>Spent ₹4,000 getting duplicates.</div></div>
+            <div class="slide"><div class="slide-num">3</div><div class="slide-text"><div class="slide-label">Year 3</div>Got an offer. Couldn't locate experience letter from first job.<br>Employer said they'd "look into it." They never did. Offer pulled.</div></div>
+            <div class="slide"><div class="slide-num">4</div><div class="slide-text"><div class="slide-label">Year 5</div>Joined a new company. Spent 3 weeks in limbo while verification ran.<br>Joined stressed. The team noticed.</div></div>
+            <div class="slide"><div class="slide-num">5</div><div class="slide-text"><div class="slide-label">The Rethink</div>Documents should follow the person — not the other way around.<br>Lystproof gives candidates a verified digital locker that works everywhere, forever.</div></div>
+          </div>
+          <div class="section-label">Caption</div>
+          <div class="caption-box">Riya is fictional. The situation? Experienced by millions.
+
+The candidate market is brutal. Don't add paperwork chaos to it.
+
+📌 Save this. Forward it to your hiring team.
+
+<b>#CandidateStories #HRempathy #JobSeekers #DocumentLocker #Lystproof</b></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- W4 C2 -->
+    <div class="post-card carousel-card">
+      <div class="card-header">
+        <div><div class="card-day">Thursday, Apr 24</div><div class="card-title">"Before Lystproof vs After Lystproof: The Hiring Timeline"</div></div>
+        <span class="tag carousel"><span class="dot"></span>Carousel</span>
+      </div>
+      <div class="card-body">
+        <div class="accordion-toggle" onclick="toggle(this)"><span class="arrow">▼</span> View Full Content</div>
+        <div class="accordion-content">
+          <div class="section-label">Hook (Slide 1)</div>
+          <div class="hook-box">"Your competitor just hired in 4 days. You're still on Day 11. Here's why."</div>
+          <div class="section-label" style="margin-top:16px;">Slides</div>
+          <div class="slides-container">
+            <div class="slide"><div class="slide-num">1</div><div class="slide-text"><div class="slide-label">Hook</div>Your competitor just hired in 4 days. You're still on Day 11. Here's why.</div></div>
+            <div class="slide"><div class="slide-num">2</div><div class="slide-text"><div class="slide-label">Before</div>Day 1: Offer sent.<br>Day 3: Document checklist emailed.<br>Day 7: Still waiting for half the docs.<br>Day 11: Verification agency finally starts.<br>Day 18: Candidate joins — or drops out.</div></div>
+            <div class="slide"><div class="slide-num">3</div><div class="slide-text"><div class="slide-label">After</div>Day 1: Offer sent. Candidate shares Lystproof profile link.<br>Day 2: All docs verified automatically.<br>Day 3: Offer confirmed. Joining planned.<br>Day 5: Candidate joins. Ready to work.</div></div>
+            <div class="slide"><div class="slide-num">4</div><div class="slide-text"><div class="slide-label">The Difference</div>Speed is a competitive advantage in hiring.<br>The best candidates have multiple offers. Slower teams lose them.</div></div>
+            <div class="slide"><div class="slide-num">5</div><div class="slide-text"><div class="slide-label">The Ask</div>How many great hires have you lost to slow verification?<br>You don't have to guess. Lystproof fixes it.</div></div>
+          </div>
+          <div class="section-label">Caption</div>
+          <div class="caption-box">Speed in hiring isn't just efficiency — it's culture.
+
+When you move fast and treat candidates well, they talk about it.
+When you're slow and chaotic, they also talk about it.
+
+⏱️ How many days does your hiring currently take? Comment below.
+
+<b>#HiringSpeed #TalentAcquisition #HRTransformation #Lystproof #HRtech</b></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- W4 Static -->
+    <div class="post-card static-card">
+      <div class="card-header">
+        <div><div class="card-day">Friday, Apr 25</div><div class="card-title">"Your Employer Brand Starts at Verification"</div></div>
+        <span class="tag static"><span class="dot"></span>Static Post</span>
+      </div>
+      <div class="card-body">
+        <div class="accordion-toggle" onclick="toggle(this)"><span class="arrow">▼</span> View Full Content</div>
+        <div class="accordion-content">
+          <div class="section-label">Post Text</div>
+          <div class="post-text">Nobody puts this on a Glassdoor review.
+But everyone remembers it.
+
+"The onboarding was so chaotic. They kept asking for the same documents."
+"I sent my degree 3 times. Still got a reminder."
+"I almost quit before I even started."
+
+Your employer brand is not just about culture decks and free lunches.
+
+It's about how smooth you make the hard stuff.
+
+Document collection. Verification. Onboarding.
+
+The companies candidates love to join?
+They make the process feel invisible.
+That's not luck. That's a system.</div>
+          <div class="section-label">Caption</div>
+          <div class="caption-box">Employer brand is built in the invisible moments.
+
+Make them count.
+
+🔁 Share this if you believe the onboarding experience is part of your brand.
+
+<b>#EmployerBrand #Onboarding #CandidateExperience #HRLeadership #Lystproof</b></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- W4 Reel -->
+    <div class="post-card reel-card">
+      <div class="card-header">
+        <div><div class="card-day">Saturday, Apr 26</div><div class="card-title">Reel: "It's The Same Picture" Meme — Verification Edition</div></div>
+        <span class="tag reel"><span class="dot"></span>Reel</span>
+      </div>
+      <div class="card-body">
+        <div class="accordion-toggle" onclick="toggle(this)"><span class="arrow">▼</span> View Full Content</div>
+        <div class="accordion-content">
+          <div class="section-label">Meme Template</div>
+          <div class="hook-box">"Is this a pigeon?" / "They're the same picture" mash-up — comparing two things that feel identical but shouldn't be</div>
+          <div class="section-label" style="margin-top:16px;">Full Script (Text Overlays)</div>
+          <div class="script-block">
+            <div class="script-row"><div class="script-key">Screen 1</div><div class="script-val">Candidate submits a verified degree certificate ✅</div></div>
+            <div class="script-row"><div class="script-key">Screen 2</div><div class="script-val">Candidate submits a PDF they downloaded from a random website ❓</div></div>
+            <div class="script-row"><div class="script-key">Screen 3 — HR Looking</div><div class="script-val">HR Manager staring at both.</div></div>
+            <div class="script-row"><div class="script-key">Overlay Text</div><div class="script-val">"They're the same picture."</div></div>
+            <div class="script-row"><div class="script-key">Beat drop text</div><div class="script-val">To the naked eye? Yes.
+To a tamper-proof verification system? Absolutely not.</div></div>
+            <div class="script-row"><div class="script-key">End Card</div><div class="script-val">Lystproof — Know the difference. Every time. 🔐</div></div>
+          </div>
+          <div class="section-label">Caption</div>
+          <div class="caption-box">The scariest part of manual verification?
+You often CAN'T tell the difference.
+
+That's not a skill problem. That's a systems problem.
+
+😅 Tag an HR friend who's lived this panic.
+
+<b>#DocumentFraud #HRMemes #HiringProblems #Lystproof #VerificationMatters</b></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</div><!-- /weeks-container -->
+
+<footer>
+  Lystproof · April 2026 LinkedIn Content Calendar · Built for Marketing Excellence
+  <br><br>
+  <span style="color: var(--accent);">16 posts</span> · <span style="color: var(--static-col);">4 formats</span> · <span style="color: var(--reel-col);">4 weeks</span> · 0 generic ideas
+</footer>
+
+<script>
+function toggle(el) {
+  el.classList.toggle('open');
+  const content = el.nextElementSibling;
+  content.classList.toggle('open');
+}
+</script>
+</body>
+</html>
